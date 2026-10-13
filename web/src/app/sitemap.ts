@@ -4,22 +4,25 @@ import { siteUrl } from "@/lib/site";
 import { client } from "@/sanity/client";
 import { SITEMAP_QUERY } from "@/sanity/queries";
 
-export const revalidate = 3600;
+// Built on every request. Cached for an hour, the sitemap kept listing cases that Sanity no longer
+// had and missed every case published after the last deployment; crawlers read it too rarely to cache.
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const cases = await client.fetch(SITEMAP_QUERY, {}, { perspective: "published" });
+  // useCdn: false, so a freshly published case is in the sitemap right away.
+  const cases = await client.fetch(SITEMAP_QUERY, {}, { perspective: "published", useCdn: false });
+  const published = cases.filter((item) => item.slug);
+  const newest = published.map((item) => item._updatedAt).sort().at(-1);
 
   return [
-    { url: siteUrl, changeFrequency: "monthly", priority: 1 },
-    { url: `${siteUrl}/work`, changeFrequency: "weekly", priority: 0.8 },
+    { url: siteUrl, lastModified: newest, changeFrequency: "monthly", priority: 1 },
+    { url: `${siteUrl}/work`, lastModified: newest, changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/privacy-policy`, changeFrequency: "yearly", priority: 0.2 },
-    ...cases
-      .filter((item) => item.slug)
-      .map((item) => ({
-        url: `${siteUrl}/work/${item.slug}`,
-        lastModified: item._updatedAt,
-        changeFrequency: "monthly" as const,
-        priority: 0.6,
-      })),
+    ...published.map((item) => ({
+      url: `${siteUrl}/work/${item.slug}`,
+      lastModified: item._updatedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
   ];
 }

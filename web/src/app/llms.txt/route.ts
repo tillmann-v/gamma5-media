@@ -3,11 +3,12 @@ import { siteUrl } from "@/lib/site";
 import { client } from "@/sanity/client";
 import { CASES_QUERY, HOME_QUERY, SETTINGS_QUERY, WORK_PAGE_QUERY } from "@/sanity/queries";
 
-export const revalidate = 3600;
+// Built on every request, like the sitemap: a cached copy described cases that had since changed.
+export const dynamic = "force-dynamic";
 
 // A plain-text summary of the site for AI assistants (llmstxt.org), built from the same Sanity content as the pages.
 export async function GET() {
-  const options = { perspective: "published" as const };
+  const options = { perspective: "published" as const, useCdn: false };
   const [settings, home, work, cases] = await Promise.all([
     client.fetch(SETTINGS_QUERY, {}, options),
     client.fetch(HOME_QUERY, {}, options),
