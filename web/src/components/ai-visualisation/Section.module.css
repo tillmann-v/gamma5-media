@@ -1,0 +1,101 @@
+.section {
+  padding-top: 88px;
+  scroll-margin-top: 80px;
+}
+
+.grid {
+  display: grid;
+  gap: 24px;
+}
+
+.label {
+  align-self: start;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.headText {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.kicker {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+.title {
+  font-size: clamp(34px, 4vw, 56px);
+  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.stack {
+  display: block;
+}
+
+.intro {
+  max-width: 420px;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.55;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+@media (min-width: 900px) {
+  .section {
+    padding-top: 140px;
+    scroll-margin-top: 40px;
+  }
+
+  .grid {
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 60px;
+  }
+
+  .label {
+    padding-top: 10px;
+  }
+
+  .copy {
+    gap: 56px;
+  }
+
+  .head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
+  /* The heading takes the free width, so it does not wrap into four short lines next to the intro. */
+  .headText {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .intro {
+    flex: 0 1 360px;
+  }
+}

@@ -1,11 +1,12 @@
 import { ArrowUpRightIcon } from "@/components/icons";
 import { contactLinks, newTab } from "@/lib/site";
-import type { HomeData, Settings } from "@/sanity/types";
+import type { Settings } from "@/sanity/types";
 
 import { BriefForm } from "./BriefForm";
 import styles from "./Contact.module.css";
 
-type ContactProps = { contact: NonNullable<HomeData["contact"]>; settings: Settings | null };
+// Only the copy is needed, so other pages can reuse the section with their own title and lede.
+type ContactProps = { contact: { title?: string | null; lede?: string | null }; settings: Settings | null };
 
 export function Contact({ contact, settings }: ContactProps) {
   const cards = contactLinks(settings);

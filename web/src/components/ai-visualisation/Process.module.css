@@ -1,0 +1,74 @@
+.cards {
+  display: grid;
+  gap: 14px;
+}
+
+.card {
+  padding: 24px 22px 28px;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.cardKicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text-subtle);
+}
+
+.cardTitle {
+  margin: 8px 0 20px;
+  font-size: clamp(26px, 2.4vw, 32px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  padding-block: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.itemIcon {
+  flex-shrink: 0;
+  color: var(--text-subtle);
+}
+
+/* The deliverables card is the payoff, so its icons carry the brand red. */
+.accent .itemIcon {
+  color: var(--red);
+}
+
+.note {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+@media (min-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card {
+    padding: 32px 30px 34px;
+  }
+}
