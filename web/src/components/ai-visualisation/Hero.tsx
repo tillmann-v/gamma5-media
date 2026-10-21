@@ -52,7 +52,7 @@ export function Hero() {
               <div className={styles.media}>
                 {stage.kind === "plan" ? (
                   <Image
-                    src={`${MEDIA}/master-plan-apartment-white-clean.png`}
+                    src={`${MEDIA}/master-plan-approved.png`}
                     alt="Apartment master plan and floor plan"
                     fill
                     sizes="(min-width: 1240px) 390px, (min-width: 900px) 33vw, 100vw"
