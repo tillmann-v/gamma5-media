@@ -6,6 +6,7 @@ export const resolve: PresentationPluginOptions['resolve'] = {
     {route: '/', filter: `_type == "homePage" && _id == "homePage"`},
     {route: '/work', filter: `_type == "workPage" && _id == "workPage"`},
     {route: '/work/:slug', filter: `_type == "case" && slug.current == $slug`},
+    {route: '/blog/:slug', filter: `_type == "post" && slug.current == $slug`},
     {route: '/privacy-policy', filter: `_type == "privacyPolicy" && _id == "privacyPolicy"`},
   ]),
   // Where a document is used on the site, shown on top of the document form.
@@ -32,6 +33,16 @@ export const resolve: PresentationPluginOptions['resolve'] = {
         {title: 'Home', href: '/'},
         {title: 'Work', href: '/work'},
       ],
+    }),
+    post: defineLocations({
+      select: {title: 'title', slug: 'slug.current'},
+      resolve: (doc) => ({
+        locations: [
+          {title: doc?.title || 'Untitled post', href: `/blog/${doc?.slug}`},
+          {title: 'Blog', href: '/blog'},
+          {title: 'Home', href: '/'},
+        ],
+      }),
     }),
     case: defineLocations({
       select: {title: 'title', slug: 'slug.current'},

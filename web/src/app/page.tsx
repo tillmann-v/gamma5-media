@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { stegaClean } from "next-sanity";
 
+import { Blog } from "@/components/home/Blog";
 import { About } from "@/components/home/About";
 import { Contact } from "@/components/home/Contact";
 import { Faq } from "@/components/home/Faq";
@@ -13,7 +14,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { siteUrl } from "@/lib/site";
 import { organizationId, websiteId } from "@/lib/structured-data";
 import { sanityFetch } from "@/sanity/live";
-import { HOME_QUERY, SETTINGS_QUERY } from "@/sanity/queries";
+import { HOME_QUERY, LATEST_POSTS_QUERY, SETTINGS_QUERY } from "@/sanity/queries";
 import type { HomeData, Settings } from "@/sanity/types";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -94,9 +95,10 @@ function structuredData(home: HomeData | null, settings: Settings | null) {
 }
 
 export default async function Home() {
-  const [{ data: home }, { data: settings }] = await Promise.all([
+  const [{ data: home }, { data: settings }, { data: posts }] = await Promise.all([
     sanityFetch({ query: HOME_QUERY }),
     sanityFetch({ query: SETTINGS_QUERY }),
+    sanityFetch({ query: LATEST_POSTS_QUERY }),
   ]);
 
   return (
@@ -108,6 +110,7 @@ export default async function Home() {
         {home?.about && <About about={home.about} brandName={settings?.name ?? "GAMMA5"} />}
         {home?.portfolio && <Portfolio portfolio={home.portfolio} />}
         {home?.faq?.items?.length ? <Faq faq={home.faq} /> : null}
+        {posts.length ? <Blog title={home?.blog?.title} posts={posts} /> : null}
         {home?.contact && <Contact contact={home.contact} settings={settings} />}
       </main>
     </PageTransition>

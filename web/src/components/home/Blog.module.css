@@ -1,0 +1,29 @@
+.blog {
+  padding-top: 88px;
+  scroll-margin-top: 60px;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.title {
+  text-align: center;
+}
+
+.all {
+  align-self: center;
+}
+
+@media (min-width: 900px) {
+  .blog {
+    padding-top: 150px;
+    scroll-margin-top: 40px;
+  }
+
+  .inner {
+    gap: 56px;
+  }
+}

@@ -1,0 +1,9 @@
+.page {
+  padding-top: 104px;
+}
+
+@media (min-width: 900px) {
+  .page {
+    padding-top: 150px;
+  }
+}

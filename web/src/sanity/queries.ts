@@ -22,6 +22,17 @@ const caseCardFields = /* groq */ `
   "previewVideo": previewVideoFile.asset->url
 `;
 
+const postCardFields = /* groq */ `
+  _id,
+  title,
+  "slug": slug.current,
+  category,
+  excerpt,
+  publishedAt,
+  linkLabel,
+  cover { ${imageFields} }
+`;
+
 export const SETTINGS_QUERY = defineQuery(`
   *[_id == "siteSettings" && _type == "siteSettings"][0] {
     name,
@@ -71,6 +82,7 @@ export const HOME_QUERY = defineQuery(`
       intro,
       items[] { _key, question, answer }
     },
+    blog { title },
     contact { title, lede },
     seo {
       title,
@@ -129,6 +141,40 @@ export const CASE_QUERY = defineQuery(`
   }
 `);
 
+export const SITEMAP_POSTS_QUERY = defineQuery(`
+  *[_type == "post" && defined(slug.current)] { "slug": slug.current, _updatedAt }
+`);
+
 export const SITEMAP_QUERY = defineQuery(`
   *[_type == "case" && defined(slug.current)] { "slug": slug.current, _updatedAt }
+`);
+
+export const POSTS_QUERY = defineQuery(`
+  *[_type == "post" && defined(slug.current)] | order(publishedAt desc, _createdAt desc) {
+    ${postCardFields}
+  }
+`);
+
+export const LATEST_POSTS_QUERY = defineQuery(`
+  *[_type == "post" && defined(slug.current)] | order(publishedAt desc, _createdAt desc) [0...4] {
+    ${postCardFields}
+  }
+`);
+
+export const POST_SLUGS_QUERY = defineQuery(`
+  *[_type == "post" && defined(slug.current)].slug.current
+`);
+
+export const POST_QUERY = defineQuery(`
+  *[_type == "post" && slug.current == $slug][0] {
+    ${postCardFields},
+    _updatedAt,
+    author,
+    shareImage { alt, hotspot, crop, asset->{ _id } },
+    "characters": length(pt::text(body)),
+    body[] {
+      ...,
+      _type == "image" => { _key, _type, caption, ${imageFields} }
+    }
+  }
 `);

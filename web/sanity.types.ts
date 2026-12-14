@@ -90,6 +90,93 @@ export type QuoteRequest = {
   notes?: string;
 };
 
+export type Post = {
+  _id: string;
+  _type: "post";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  slug?: Slug;
+  excerpt?: string;
+  cover?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+  body?: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "normal" | "h2" | "h3";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<{
+          href?: string;
+          _type: "link";
+          _key: string;
+        }>;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+    | {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        alt?: string;
+        caption?: string;
+        _type: "image";
+        _key: string;
+      }
+    | {
+        url?: string;
+        caption?: string;
+        _type: "youtube";
+        _key: string;
+      }
+    | {
+        text?: string;
+        author?: string;
+        role?: string;
+        _type: "quote";
+        _key: string;
+      }
+    | {
+        text?: string;
+        linkLabel?: string;
+        href?: string;
+        _type: "callout";
+        _key: string;
+      }
+  >;
+  category?: string;
+  publishedAt?: string;
+  author?: string;
+  linkLabel?: string;
+  shareImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+};
+
+export type Slug = {
+  _type: "slug";
+  current?: string;
+  source?: string;
+};
+
 export type SanityFileAssetReference = {
   _ref: string;
   _type: "reference";
@@ -140,7 +227,7 @@ export type Case = {
     _type: "file";
   };
   orientation?: "horizontal" | "vertical";
-  videoAspect?: "16:9" | "2:1" | "2.39:1" | "1:1" | "4:5" | "9:16";
+  videoAspect?: string;
   gallery?: Array<{
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -165,12 +252,6 @@ export type Case = {
     author?: string;
     role?: string;
   };
-};
-
-export type Slug = {
-  _type: "slug";
-  current?: string;
-  source?: string;
 };
 
 export type SiteSettings = {
@@ -291,6 +372,9 @@ export type HomePage = {
       _type: "faqItem";
       _key: string;
     }>;
+  };
+  blog?: {
+    title?: string;
   };
   contact?: {
     title?: string;
@@ -413,9 +497,10 @@ export type AllSanitySchemaTypes =
   | SanityImageCrop
   | SanityImageHotspot
   | QuoteRequest
+  | Post
+  | Slug
   | SanityFileAssetReference
   | Case
-  | Slug
   | SiteSettings
   | WorkPage
   | CaseReference
@@ -453,7 +538,7 @@ export type SETTINGS_QUERY_RESULT = {
 
 // Source: ../web/src/sanity/queries.ts
 // Variable: HOME_QUERY
-// Query: *[_id == "homePage" && _type == "homePage"][0] {    _id,    _type,    hero {      title,      subtitle,      ctaLabel,      "showreel": showreelFile.asset->url,      poster {   alt,  hotspot,  crop,  asset->{ _id, url, metadata { lqip, dimensions { width, height } } } }    },    about {      heading,      lead,      body,      stats[] { _key, value, label },      clients[] {        _key,        name,        logo { asset->{ _id, url, metadata { dimensions { width, height } } } }      }    },    portfolio {      title,      intro,      "cases": cases[]->{   _id,  title,  "slug": slug.current,  client,  category,  year,  orientation,  videoAspect,  cover {   alt,  hotspot,  crop,  asset->{ _id, url, metadata { lqip, dimensions { width, height } } } },  "fullVideo": fullVideoFile.asset->url,  youtubeUrl,  "previewVideo": previewVideoFile.asset->url }    },    faq {      title,      intro,      items[] { _key, question, answer }    },    contact { title, lede },    seo {      title,      description,      image { alt, hotspot, crop, asset->{ _id } }    }  }
+// Query: *[_id == "homePage" && _type == "homePage"][0] {    _id,    _type,    hero {      title,      subtitle,      ctaLabel,      "showreel": showreelFile.asset->url,      poster {   alt,  hotspot,  crop,  asset->{ _id, url, metadata { lqip, dimensions { width, height } } } }    },    about {      heading,      lead,      body,      stats[] { _key, value, label },      clients[] {        _key,        name,        logo { asset->{ _id, url, metadata { dimensions { width, height } } } }      }    },    portfolio {      title,      intro,      "cases": cases[]->{   _id,  title,  "slug": slug.current,  client,  category,  year,  orientation,  videoAspect,  cover {   alt,  hotspot,  crop,  asset->{ _id, url, metadata { lqip, dimensions { width, height } } } },  "fullVideo": fullVideoFile.asset->url,  youtubeUrl,  "previewVideo": previewVideoFile.asset->url }    },    faq {      title,      intro,      items[] { _key, question, answer }    },    blog { title },    contact { title, lede },    seo {      title,      description,      image { alt, hotspot, crop, asset->{ _id } }    }  }
 export type HOME_QUERY_RESULT = {
   _id: "homePage";
   _type: "homePage";
@@ -516,7 +601,7 @@ export type HOME_QUERY_RESULT = {
       category: "commercial" | "short" | "youtube" | null;
       year: number | null;
       orientation: "horizontal" | "vertical" | null;
-      videoAspect: "1:1" | "16:9" | "2:1" | "2.39:1" | "4:5" | "9:16" | null;
+      videoAspect: string | null;
       cover: {
         alt: string | null;
         hotspot: SanityImageHotspot | null;
@@ -546,6 +631,9 @@ export type HOME_QUERY_RESULT = {
       question: string | null;
       answer: string | null;
     }> | null;
+  } | null;
+  blog: {
+    title: string | null;
   } | null;
   contact: {
     title: string | null;
@@ -631,7 +719,7 @@ export type CASES_QUERY_RESULT = Array<{
   category: "commercial" | "short" | "youtube" | null;
   year: number | null;
   orientation: "horizontal" | "vertical" | null;
-  videoAspect: "1:1" | "16:9" | "2:1" | "2.39:1" | "4:5" | "9:16" | null;
+  videoAspect: string | null;
   cover: {
     alt: string | null;
     hotspot: SanityImageHotspot | null;
@@ -669,7 +757,7 @@ export type CASE_QUERY_RESULT = {
   category: "commercial" | "short" | "youtube" | null;
   year: number | null;
   orientation: "horizontal" | "vertical" | null;
-  videoAspect: "1:1" | "16:9" | "2:1" | "2.39:1" | "4:5" | "9:16" | null;
+  videoAspect: string | null;
   cover: {
     alt: string | null;
     hotspot: SanityImageHotspot | null;
@@ -735,6 +823,14 @@ export type CASE_QUERY_RESULT = {
 } | null;
 
 // Source: ../web/src/sanity/queries.ts
+// Variable: SITEMAP_POSTS_QUERY
+// Query: *[_type == "post" && defined(slug.current)] { "slug": slug.current, _updatedAt }
+export type SITEMAP_POSTS_QUERY_RESULT = Array<{
+  slug: string | null;
+  _updatedAt: string;
+}>;
+
+// Source: ../web/src/sanity/queries.ts
 // Variable: SITEMAP_QUERY
 // Query: *[_type == "case" && defined(slug.current)] { "slug": slug.current, _updatedAt }
 export type SITEMAP_QUERY_RESULT = Array<{
@@ -742,17 +838,185 @@ export type SITEMAP_QUERY_RESULT = Array<{
   _updatedAt: string;
 }>;
 
+// Source: ../web/src/sanity/queries.ts
+// Variable: POSTS_QUERY
+// Query: *[_type == "post" && defined(slug.current)] | order(publishedAt desc, _createdAt desc) {      _id,  title,  "slug": slug.current,  category,  excerpt,  publishedAt,  linkLabel,  cover {   alt,  hotspot,  crop,  asset->{ _id, url, metadata { lqip, dimensions { width, height } } } }  }
+export type POSTS_QUERY_RESULT = Array<{
+  _id: string;
+  title: string | null;
+  slug: string | null;
+  category: string | null;
+  excerpt: string | null;
+  publishedAt: string | null;
+  linkLabel: string | null;
+  cover: {
+    alt: string | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    asset: {
+      _id: string;
+      url: string | null;
+      metadata: {
+        lqip: string | null;
+        dimensions: {
+          width: number | null;
+          height: number | null;
+        } | null;
+      } | null;
+    } | null;
+  } | null;
+}>;
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: LATEST_POSTS_QUERY
+// Query: *[_type == "post" && defined(slug.current)] | order(publishedAt desc, _createdAt desc) [0...4] {      _id,  title,  "slug": slug.current,  category,  excerpt,  publishedAt,  linkLabel,  cover {   alt,  hotspot,  crop,  asset->{ _id, url, metadata { lqip, dimensions { width, height } } } }  }
+export type LATEST_POSTS_QUERY_RESULT = Array<{
+  _id: string;
+  title: string | null;
+  slug: string | null;
+  category: string | null;
+  excerpt: string | null;
+  publishedAt: string | null;
+  linkLabel: string | null;
+  cover: {
+    alt: string | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    asset: {
+      _id: string;
+      url: string | null;
+      metadata: {
+        lqip: string | null;
+        dimensions: {
+          width: number | null;
+          height: number | null;
+        } | null;
+      } | null;
+    } | null;
+  } | null;
+}>;
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: POST_SLUGS_QUERY
+// Query: *[_type == "post" && defined(slug.current)].slug.current
+export type POST_SLUGS_QUERY_RESULT = Array<string | null>;
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: POST_QUERY
+// Query: *[_type == "post" && slug.current == $slug][0] {      _id,  title,  "slug": slug.current,  category,  excerpt,  publishedAt,  linkLabel,  cover {   alt,  hotspot,  crop,  asset->{ _id, url, metadata { lqip, dimensions { width, height } } } },    _updatedAt,    author,    shareImage { alt, hotspot, crop, asset->{ _id } },    "characters": length(pt::text(body)),    body[] {      ...,      _type == "image" => { _key, _type, caption,   alt,  hotspot,  crop,  asset->{ _id, url, metadata { lqip, dimensions { width, height } } } }    }  }
+export type POST_QUERY_RESULT = {
+  _id: string;
+  title: string | null;
+  slug: string | null;
+  category: string | null;
+  excerpt: string | null;
+  publishedAt: string | null;
+  linkLabel: string | null;
+  cover: {
+    alt: string | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    asset: {
+      _id: string;
+      url: string | null;
+      metadata: {
+        lqip: string | null;
+        dimensions: {
+          width: number | null;
+          height: number | null;
+        } | null;
+      } | null;
+    } | null;
+  } | null;
+  _updatedAt: string;
+  author: string | null;
+  shareImage: {
+    alt: string | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    asset: {
+      _id: string;
+    } | null;
+  } | null;
+  characters: number;
+  body: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "h2" | "h3" | "normal";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<{
+          href?: string;
+          _type: "link";
+          _key: string;
+        }>;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+    | {
+        text?: string;
+        linkLabel?: string;
+        href?: string;
+        _type: "callout";
+        _key: string;
+      }
+    | {
+        asset: {
+          _id: string;
+          url: string | null;
+          metadata: {
+            lqip: string | null;
+            dimensions: {
+              width: number | null;
+              height: number | null;
+            } | null;
+          } | null;
+        } | null;
+        media?: unknown;
+        hotspot: SanityImageHotspot | null;
+        crop: SanityImageCrop | null;
+        alt: string | null;
+        caption: string | null;
+        _type: "image";
+        _key: string;
+      }
+    | {
+        text?: string;
+        author?: string;
+        role?: string;
+        _type: "quote";
+        _key: string;
+      }
+    | {
+        url?: string;
+        caption?: string;
+        _type: "youtube";
+        _key: string;
+      }
+  > | null;
+} | null;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
     '\n  *[_id == "siteSettings" && _type == "siteSettings"][0] {\n    name,\n    legalName,\n    registeredName,\n    location,\n    email,\n    phone,\n    telegram,\n    instagram,\n    linkedin,\n    foundingYear,\n    address { city, street, postalCode },\n    profiles\n  }\n': SETTINGS_QUERY_RESULT;
-    '\n  *[_id == "homePage" && _type == "homePage"][0] {\n    _id,\n    _type,\n    hero {\n      title,\n      subtitle,\n      ctaLabel,\n      "showreel": showreelFile.asset->url,\n      poster { \n  alt,\n  hotspot,\n  crop,\n  asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n }\n    },\n    about {\n      heading,\n      lead,\n      body,\n      stats[] { _key, value, label },\n      clients[] {\n        _key,\n        name,\n        logo { asset->{ _id, url, metadata { dimensions { width, height } } } }\n      }\n    },\n    portfolio {\n      title,\n      intro,\n      "cases": cases[]->{ \n  _id,\n  title,\n  "slug": slug.current,\n  client,\n  category,\n  year,\n  orientation,\n  videoAspect,\n  cover { \n  alt,\n  hotspot,\n  crop,\n  asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n },\n  "fullVideo": fullVideoFile.asset->url,\n  youtubeUrl,\n  "previewVideo": previewVideoFile.asset->url\n }\n    },\n    faq {\n      title,\n      intro,\n      items[] { _key, question, answer }\n    },\n    contact { title, lede },\n    seo {\n      title,\n      description,\n      image { alt, hotspot, crop, asset->{ _id } }\n    }\n  }\n': HOME_QUERY_RESULT;
+    '\n  *[_id == "homePage" && _type == "homePage"][0] {\n    _id,\n    _type,\n    hero {\n      title,\n      subtitle,\n      ctaLabel,\n      "showreel": showreelFile.asset->url,\n      poster { \n  alt,\n  hotspot,\n  crop,\n  asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n }\n    },\n    about {\n      heading,\n      lead,\n      body,\n      stats[] { _key, value, label },\n      clients[] {\n        _key,\n        name,\n        logo { asset->{ _id, url, metadata { dimensions { width, height } } } }\n      }\n    },\n    portfolio {\n      title,\n      intro,\n      "cases": cases[]->{ \n  _id,\n  title,\n  "slug": slug.current,\n  client,\n  category,\n  year,\n  orientation,\n  videoAspect,\n  cover { \n  alt,\n  hotspot,\n  crop,\n  asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n },\n  "fullVideo": fullVideoFile.asset->url,\n  youtubeUrl,\n  "previewVideo": previewVideoFile.asset->url\n }\n    },\n    faq {\n      title,\n      intro,\n      items[] { _key, question, answer }\n    },\n    blog { title },\n    contact { title, lede },\n    seo {\n      title,\n      description,\n      image { alt, hotspot, crop, asset->{ _id } }\n    }\n  }\n': HOME_QUERY_RESULT;
     '\n  *[_id == "privacyPolicy" && _type == "privacyPolicy"][0] {\n    title,\n    lastUpdated,\n    description,\n    shareImage { alt, hotspot, crop, asset->{ _id } },\n    body\n  }\n': PRIVACY_QUERY_RESULT;
     '\n  *[_id == "workPage" && _type == "workPage"][0] {\n    heading,\n    intro,\n    seo {\n      title,\n      description,\n      image { alt, hotspot, crop, asset->{ _id } }\n    }\n  }\n': WORK_PAGE_QUERY_RESULT;
     '\n  *[_type == "case" && defined(slug.current)] | order(coalesce(order, 999) asc, year desc) {\n    \n  _id,\n  title,\n  "slug": slug.current,\n  client,\n  category,\n  year,\n  orientation,\n  videoAspect,\n  cover { \n  alt,\n  hotspot,\n  crop,\n  asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n },\n  "fullVideo": fullVideoFile.asset->url,\n  youtubeUrl,\n  "previewVideo": previewVideoFile.asset->url\n\n  }\n': CASES_QUERY_RESULT;
     '\n  *[_type == "case" && defined(slug.current)].slug.current\n': CASE_SLUGS_QUERY_RESULT;
     '\n  *[_type == "case" && slug.current == $slug][0] {\n    \n  _id,\n  title,\n  "slug": slug.current,\n  client,\n  category,\n  year,\n  orientation,\n  videoAspect,\n  cover { \n  alt,\n  hotspot,\n  crop,\n  asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n },\n  "fullVideo": fullVideoFile.asset->url,\n  youtubeUrl,\n  "previewVideo": previewVideoFile.asset->url\n,\n    _createdAt,\n    releaseDate,\n    shareImage { alt, hotspot, crop, asset->{ _id } },\n    scope,\n    summary,\n    gallery[] { _key, caption, \n  alt,\n  hotspot,\n  crop,\n  asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n },\n    brief,\n    idea,\n    result,\n    credits[] { _key, role, name },\n    testimonial { quote, author, role }\n  }\n': CASE_QUERY_RESULT;
+    '\n  *[_type == "post" && defined(slug.current)] { "slug": slug.current, _updatedAt }\n': SITEMAP_POSTS_QUERY_RESULT;
     '\n  *[_type == "case" && defined(slug.current)] { "slug": slug.current, _updatedAt }\n': SITEMAP_QUERY_RESULT;
+    '\n  *[_type == "post" && defined(slug.current)] | order(publishedAt desc, _createdAt desc) {\n    \n  _id,\n  title,\n  "slug": slug.current,\n  category,\n  excerpt,\n  publishedAt,\n  linkLabel,\n  cover { \n  alt,\n  hotspot,\n  crop,\n  asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n }\n\n  }\n': POSTS_QUERY_RESULT;
+    '\n  *[_type == "post" && defined(slug.current)] | order(publishedAt desc, _createdAt desc) [0...4] {\n    \n  _id,\n  title,\n  "slug": slug.current,\n  category,\n  excerpt,\n  publishedAt,\n  linkLabel,\n  cover { \n  alt,\n  hotspot,\n  crop,\n  asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n }\n\n  }\n': LATEST_POSTS_QUERY_RESULT;
+    '\n  *[_type == "post" && defined(slug.current)].slug.current\n': POST_SLUGS_QUERY_RESULT;
+    '\n  *[_type == "post" && slug.current == $slug][0] {\n    \n  _id,\n  title,\n  "slug": slug.current,\n  category,\n  excerpt,\n  publishedAt,\n  linkLabel,\n  cover { \n  alt,\n  hotspot,\n  crop,\n  asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n }\n,\n    _updatedAt,\n    author,\n    shareImage { alt, hotspot, crop, asset->{ _id } },\n    "characters": length(pt::text(body)),\n    body[] {\n      ...,\n      _type == "image" => { _key, _type, caption, \n  alt,\n  hotspot,\n  crop,\n  asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n }\n    }\n  }\n': POST_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

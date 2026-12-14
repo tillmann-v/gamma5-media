@@ -31,6 +31,7 @@ export const homePageType = defineType({
     {name: 'about', title: 'About'},
     {name: 'portfolio', title: 'Portfolio'},
     {name: 'faq', title: 'FAQ'},
+    {name: 'blog', title: 'Blog'},
     {name: 'contact', title: 'Contact'},
     {name: 'seo', title: 'SEO'},
   ],
@@ -166,6 +167,15 @@ export const homePageType = defineType({
           ],
         }),
       ],
+    }),
+
+    defineField({
+      name: 'blog',
+      type: 'object',
+      group: 'blog',
+      description: 'The four newest blog posts are shown automatically. Hidden while there are no posts.',
+      options: {collapsible: false},
+      fields: [defineField({name: 'title', type: 'string', placeholder: 'Latest from our blog'})],
     }),
 
     defineField({

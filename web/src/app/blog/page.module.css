@@ -1,0 +1,36 @@
+.page {
+  padding-top: 112px;
+}
+
+.inner {
+  display: grid;
+  gap: 40px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.title {
+  font-size: clamp(48px, 6.4vw, 96px);
+  line-height: 0.98;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.empty {
+  color: var(--text-muted);
+}
+
+@media (min-width: 900px) {
+  .page {
+    padding-top: 190px;
+  }
+
+  .inner {
+    gap: 64px;
+  }
+}

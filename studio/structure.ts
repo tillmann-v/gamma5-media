@@ -1,5 +1,6 @@
 import type {StructureResolver} from 'sanity/structure'
 import {CogIcon} from '@sanity/icons/Cog'
+import {ComposeIcon} from '@sanity/icons/Compose'
 import {EnvelopeIcon} from '@sanity/icons/Envelope'
 import {HomeIcon} from '@sanity/icons/Home'
 import {LockIcon} from '@sanity/icons/Lock'
@@ -57,5 +58,14 @@ export const structure: StructureResolver = (S) =>
               {field: 'order', direction: 'asc'},
               {field: 'year', direction: 'desc'},
             ]),
+        ),
+      S.listItem()
+        .title('Blog posts')
+        .id('posts')
+        .icon(ComposeIcon)
+        .child(
+          S.documentTypeList('post')
+            .title('Blog posts')
+            .defaultOrdering([{field: 'publishedAt', direction: 'desc'}]),
         ),
     ])

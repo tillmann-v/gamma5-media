@@ -1,7 +1,7 @@
 import { caseHref, categoryLabel } from "@/components/work/types";
 import { siteUrl } from "@/lib/site";
 import { client } from "@/sanity/client";
-import { CASES_QUERY, HOME_QUERY, SETTINGS_QUERY, WORK_PAGE_QUERY } from "@/sanity/queries";
+import { CASES_QUERY, HOME_QUERY, POSTS_QUERY, SETTINGS_QUERY, WORK_PAGE_QUERY } from "@/sanity/queries";
 
 // Built on every request, like the sitemap: a cached copy described cases that had since changed.
 export const dynamic = "force-dynamic";
@@ -9,11 +9,12 @@ export const dynamic = "force-dynamic";
 // A plain-text summary of the site for AI assistants (llmstxt.org), built from the same Sanity content as the pages.
 export async function GET() {
   const options = { perspective: "published" as const, useCdn: false };
-  const [settings, home, work, cases] = await Promise.all([
+  const [settings, home, work, cases, posts] = await Promise.all([
     client.fetch(SETTINGS_QUERY, {}, options),
     client.fetch(HOME_QUERY, {}, options),
     client.fetch(WORK_PAGE_QUERY, {}, options),
     client.fetch(CASES_QUERY, {}, options),
+    client.fetch(POSTS_QUERY, {}, options),
   ]);
 
   const name = settings?.name || "GAMMA5";
@@ -39,6 +40,13 @@ export async function GET() {
       const details = [categoryLabel(item.category), item.client ? `for ${item.client}` : null, item.year].filter(Boolean).join(" ");
       lines.push(`- [${item.title}](${siteUrl}${caseHref(item.slug)})${details ? `: ${details}` : ""}`);
     }
+    lines.push("");
+  }
+
+  const articles = posts.filter((item) => item.slug && item.title);
+  if (articles.length) {
+    lines.push("## Blog");
+    for (const item of articles) lines.push(`- [${item.title}](${siteUrl}/blog/${item.slug})${item.excerpt ? `: ${item.excerpt}` : ""}`);
     lines.push("");
   }
 
