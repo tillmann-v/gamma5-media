@@ -57,7 +57,25 @@
 }
 
 .navLink {
+  position: relative;
   transition: color 200ms ease;
+}
+
+/* The page you are on: white label with the brand dot under it. */
+.navLink[aria-current] {
+  color: #fff;
+}
+
+.navLink[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 4px);
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--red);
 }
 
 .actions {
@@ -241,6 +259,7 @@
     background-color 200ms ease;
 }
 
+.menuLink[aria-current] .menuArrow,
 .menuLink:active .menuArrow {
   background: var(--red);
 }

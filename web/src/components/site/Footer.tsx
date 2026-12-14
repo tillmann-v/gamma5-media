@@ -1,7 +1,6 @@
-import Link from "next/link";
-
 import { Logo } from "@/components/Logo";
 import { CookieSettingsButton } from "@/components/site/CookieSettingsButton";
+import { FooterPageLink } from "@/components/site/FooterPageLink";
 import { contactLinks, newTab } from "@/lib/site";
 import type { Settings } from "@/sanity/types";
 
@@ -24,9 +23,9 @@ export function Footer({ settings }: { settings: Settings | null }) {
               {link.label}
             </a>
           ))}
-          <Link href="/privacy-policy" className={styles.link}>
+          <FooterPageLink href="/privacy-policy" className={styles.link}>
             Privacy Policy
-          </Link>
+          </FooterPageLink>
           <CookieSettingsButton className={styles.link} />
           <a href="#top" className={`${styles.link} ${styles.toTop}`}>
             Back to top ↑

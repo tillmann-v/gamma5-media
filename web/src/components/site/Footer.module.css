@@ -27,6 +27,14 @@
   transition: color 200ms ease;
 }
 
+.link[aria-current] {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
 /* The one action in the footer, so it carries the brand colour. */
 .toTop {
   color: var(--red);

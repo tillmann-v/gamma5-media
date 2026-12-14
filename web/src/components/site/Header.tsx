@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 
 import { Logo } from "@/components/Logo";
 import { ArrowUpRightIcon } from "@/components/icons";
+import { ariaCurrent } from "@/lib/nav";
 import { contactLinks, newTab } from "@/lib/site";
 import type { Settings } from "@/sanity/types";
 
@@ -40,6 +42,7 @@ export function Header({ settings }: { settings: Settings | null }) {
   const email = contacts.find((link) => link.key === "email");
   const socials = contacts.filter((link) => MENU_SOCIALS.includes(link.key));
 
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const compact = useSyncExternalStore(subscribeScroll, getCompact, () => false);
   const menuId = useId();
@@ -86,7 +89,12 @@ export function Header({ settings }: { settings: Settings | null }) {
 
         <nav aria-label="Primary" className={styles.nav}>
           {links.map((link) => (
-            <Link key={link.href} href={link.href} className={styles.navLink}>
+            <Link
+              key={link.href}
+              href={link.href}
+              className={styles.navLink}
+              aria-current={ariaCurrent(pathname, link.href)}
+            >
               {link.label}
             </Link>
           ))}
@@ -126,6 +134,7 @@ export function Header({ settings }: { settings: Settings | null }) {
                   ref={i === 0 ? firstLinkRef : undefined}
                   href={link.href}
                   className={styles.menuLink}
+                  aria-current={ariaCurrent(pathname, link.href)}
                   onClick={close}
                 >
                   <span className={styles.menuIndex}>{String(i + 1).padStart(2, "0")}</span>
