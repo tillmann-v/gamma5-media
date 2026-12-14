@@ -12,6 +12,8 @@ import { PRIVACY_QUERY } from "@/sanity/queries";
 
 import styles from "./page.module.css";
 
+export const revalidate = 60;
+
 export async function generateMetadata(): Promise<Metadata> {
   const { data } = await sanityFetch({ query: PRIVACY_QUERY, stega: false });
   if (!data) return {};

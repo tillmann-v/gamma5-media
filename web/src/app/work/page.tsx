@@ -14,6 +14,8 @@ import { CASES_QUERY, SETTINGS_QUERY, WORK_PAGE_QUERY } from "@/sanity/queries";
 
 import styles from "./page.module.css";
 
+export const revalidate = 60;
+
 // Used until the Work page document in Sanity has its own fields.
 const FALLBACK_TITLE = "Video Production Portfolio";
 const FALLBACK_INTRO = "Commercials, YouTube production and short-form content for brands, agencies and developers.";

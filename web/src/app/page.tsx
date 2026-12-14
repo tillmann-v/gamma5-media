@@ -17,6 +17,8 @@ import { sanityFetch } from "@/sanity/live";
 import { HOME_QUERY, LATEST_POSTS_QUERY, SETTINGS_QUERY } from "@/sanity/queries";
 import type { HomeData, Settings } from "@/sanity/types";
 
+export const revalidate = 60;
+
 export async function generateMetadata(): Promise<Metadata> {
   const { data: home } = await sanityFetch({ query: HOME_QUERY, stega: false });
   return pageMetadata({

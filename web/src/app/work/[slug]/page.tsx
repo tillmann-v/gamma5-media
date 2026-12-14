@@ -21,6 +21,8 @@ import { CASE_QUERY, CASE_SLUGS_QUERY, CASES_QUERY, SETTINGS_QUERY } from "@/san
 
 import styles from "./page.module.css";
 
+export const revalidate = 60;
+
 type Props = { params: Promise<{ slug: string }> };
 
 // How each category reads in titles and descriptions.
