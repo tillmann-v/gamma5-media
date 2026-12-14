@@ -29,6 +29,7 @@ export async function GET() {
     "## Pages",
     `- [Home](${siteUrl}): ${home?.seo?.title ?? "Video production company in Cyprus"}`,
     `- [${work?.seo?.title ?? "Video Production Portfolio"}](${siteUrl}/work)${work?.seo?.description ? `: ${work.seo.description}` : ""}`,
+    `- [AI + 3D Visual Production for Property](${siteUrl}/ai-visualisation): Realistic property visuals, additional camera angles and cinematic videos created from your architectural plans, renders and 3D models.`,
     `- [Privacy Policy](${siteUrl}/privacy-policy)`,
     "",
   );

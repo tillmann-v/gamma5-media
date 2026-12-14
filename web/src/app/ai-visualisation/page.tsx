@@ -6,21 +6,24 @@ import { Examples } from "@/components/ai-visualisation/Examples";
 import { Hero } from "@/components/ai-visualisation/Hero";
 import { Process } from "@/components/ai-visualisation/Process";
 import { Contact } from "@/components/home/Contact";
+import { JsonLd } from "@/components/site/JsonLd";
 import { PageTransition } from "@/components/site/PageTransition";
 import { pageMetadata } from "@/lib/metadata";
+import { absoluteUrl, breadcrumbList, organizationId, websiteId } from "@/lib/structured-data";
 import { sanityFetch } from "@/sanity/live";
 import { SETTINGS_QUERY } from "@/sanity/queries";
 
-// A landing page for direct outreach: it stays out of search results, the sitemap and the nav.
-export const metadata: Metadata = {
-  ...pageMetadata({
-    title: "AI + 3D Visual Production for Property",
-    description:
-      "Realistic property visuals, additional camera angles and cinematic videos created from your architectural plans, renders and 3D models.",
-    path: "/ai-visualisation",
-  }),
-  robots: { index: false, follow: false },
-};
+export const revalidate = 60;
+
+const PAGE_TITLE = "AI + 3D Visual Production for Property";
+const PAGE_DESCRIPTION =
+  "Realistic property visuals, additional camera angles and cinematic videos created from your architectural plans, renders and 3D models.";
+
+export const metadata: Metadata = pageMetadata({
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  path: "/ai-visualisation",
+});
 
 const CONTACT = {
   title: "Tell us about your property project",
@@ -33,6 +36,26 @@ export default async function AiVisualisationPage() {
   return (
     <PageTransition>
       <main>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "Service",
+                "@id": `${absoluteUrl("/ai-visualisation")}#service`,
+                name: PAGE_TITLE,
+                description: PAGE_DESCRIPTION,
+                url: absoluteUrl("/ai-visualisation"),
+                provider: { "@id": organizationId },
+                isPartOf: { "@id": websiteId },
+              },
+              breadcrumbList([
+                { name: "Home", path: "/" },
+                { name: "AI + 3D Visual Production", path: "/ai-visualisation" },
+              ]),
+            ],
+          }}
+        />
         <Hero />
         <Challenge />
         <Approach />
