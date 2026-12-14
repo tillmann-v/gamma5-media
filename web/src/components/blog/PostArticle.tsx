@@ -9,6 +9,7 @@ import type { Post, PostCardData } from "@/sanity/types";
 import { PostBody } from "./PostBody";
 import { PostGrid } from "./PostGrid";
 import { ShareLinks } from "./ShareLinks";
+import { TableOfContents } from "./TableOfContents";
 import { formatDate, postHref, readingMinutes } from "./format";
 import styles from "./PostArticle.module.css";
 
@@ -45,18 +46,7 @@ export function PostArticle({ post, related }: { post: Post; related: PostCardDa
         </div>
 
         <div className={styles.content}>
-          {headings.length > 1 && (
-            <nav className={styles.toc} aria-label="Table of contents">
-              <span className={styles.tocTitle}>Table of contents</span>
-              <ol>
-                {headings.map((heading) => (
-                  <li key={heading.id}>
-                    <a href={`#${heading.id}`}>{heading.text}</a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          )}
+          {headings.length > 1 && <TableOfContents headings={headings} />}
           {post.body && (
             <div className={styles.main}>
               <PostBody body={post.body} />
