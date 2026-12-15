@@ -50,30 +50,46 @@ export default async function PostPage({ params }: Props) {
   const clean = stegaClean(post);
   const path = postHref(clean.slug);
 
+  const faqEntities = ((clean.body ?? []) as Array<{ _type?: string; items?: Array<{ question?: string; answer?: string }> }>)
+    .filter((block) => block._type === "faq" && Array.isArray(block.items))
+    .flatMap((block) => block.items ?? [])
+    .filter((item) => item.question && item.answer)
+    .map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    }));
+
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": "BlogPosting",
+      headline: clean.title,
+      description: clean.excerpt ?? undefined,
+      image: shareImage(clean.shareImage ?? clean.cover).url,
+      datePublished: clean.publishedAt ?? undefined,
+      dateModified: clean._updatedAt,
+      url: absoluteUrl(path),
+      author: clean.author ? { "@type": "Person", name: clean.author } : { "@id": organizationId },
+      publisher: { "@id": organizationId },
+    },
+    breadcrumbList([
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog" },
+      { name: clean.title ?? "Post", path },
+    ]),
+  ];
+
+  if (faqEntities.length > 0) {
+    graph.push({ "@type": "FAQPage", mainEntity: faqEntities });
+  }
+
   return (
     <PageTransition>
       <main className={styles.page}>
         <JsonLd
           data={{
             "@context": "https://schema.org",
-            "@graph": [
-              {
-                "@type": "BlogPosting",
-                headline: clean.title,
-                description: clean.excerpt ?? undefined,
-                image: shareImage(clean.shareImage ?? clean.cover).url,
-                datePublished: clean.publishedAt ?? undefined,
-                dateModified: clean._updatedAt,
-                url: absoluteUrl(path),
-                author: clean.author ? { "@type": "Person", name: clean.author } : { "@id": organizationId },
-                publisher: { "@id": organizationId },
-              },
-              breadcrumbList([
-                { name: "Home", path: "/" },
-                { name: "Blog", path: "/blog" },
-                { name: clean.title ?? "Post", path },
-              ]),
-            ],
+            "@graph": graph,
           }}
         />
         <PostArticle post={post} related={posts.filter((item) => item._id !== post._id).slice(0, 4)} />

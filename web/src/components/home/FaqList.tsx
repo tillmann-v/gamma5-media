@@ -2,11 +2,13 @@
 
 import { useRef, type MouseEvent, type SyntheticEvent } from "react";
 
-import type { HomeData } from "@/sanity/types";
-
 import styles from "./Faq.module.css";
 
-type FaqItem = NonNullable<NonNullable<HomeData["faq"]>["items"]>[number];
+type FaqItem = {
+  _key: string;
+  question?: string | null;
+  answer?: string | null;
+};
 
 // Responds right away and settles gently, since the answer and everything below it move.
 const EASE = "cubic-bezier(0.4, 0, 0.2, 1)";

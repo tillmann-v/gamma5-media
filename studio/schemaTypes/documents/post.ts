@@ -197,6 +197,39 @@ export const postType = defineType({
             }),
           },
         }),
+        defineArrayMember({
+          name: 'faq',
+          title: 'FAQ Accordion',
+          type: 'object',
+          description: 'Collapsible questions and answers. Also generates FAQPage schema for Google and AI search.',
+          fields: [
+            defineField({
+              name: 'items',
+              title: 'Questions & Answers',
+              type: 'array',
+              of: [
+                defineArrayMember({
+                  name: 'faqItem',
+                  title: 'Question',
+                  type: 'object',
+                  fields: [
+                    defineField({name: 'question', type: 'string', validation: (rule) => rule.required()}),
+                    defineField({name: 'answer', type: 'text', rows: 3, validation: (rule) => rule.required()}),
+                  ],
+                  preview: {select: {title: 'question', subtitle: 'answer'}},
+                }),
+              ],
+              validation: (rule) => rule.required().min(1),
+            }),
+          ],
+          preview: {
+            select: {items: 'items'},
+            prepare: ({items}) => ({
+              title: 'FAQ Accordion',
+              subtitle: `${Array.isArray(items) ? items.length : 0} questions`,
+            }),
+          },
+        }),
       ],
       validation: (rule) => rule.required(),
     }),

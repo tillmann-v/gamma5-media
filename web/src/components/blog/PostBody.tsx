@@ -2,6 +2,7 @@ import { PortableText, stegaClean, type PortableTextComponents } from "next-sani
 import { Image } from "next-sanity/image";
 import Link from "next/link";
 
+import { FaqList } from "@/components/home/FaqList";
 import { newTab } from "@/lib/site";
 import { youtubeEmbedSrc, youtubeId } from "@/lib/youtube";
 import { urlFor } from "@/sanity/image";
@@ -131,6 +132,15 @@ const components: PortableTextComponents = {
           </div>
           {value?.caption && <figcaption className={styles.caption}>{value.caption}</figcaption>}
         </figure>
+      );
+    },
+    faq: ({ value }) => {
+      const items = (value?.items ?? []) as Array<{ _key: string; question?: string; answer?: string }>;
+      if (items.length === 0) return null;
+      return (
+        <div className={styles.faqWrap}>
+          <FaqList items={items} />
+        </div>
       );
     },
   },
