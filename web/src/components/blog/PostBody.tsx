@@ -104,6 +104,9 @@ const components: PortableTextComponents = {
       const [header, ...bodyRows] = rows;
       return (
         <figure className={styles.tableFigure}>
+          <span className={styles.tableHint} aria-hidden="true">
+            Swipe to scroll →
+          </span>
           <div className={styles.tableWrap}>
             <table className={styles.table}>
               {header?.cells?.length ? (

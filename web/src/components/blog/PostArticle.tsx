@@ -56,8 +56,11 @@ export function PostArticle({ post, related }: { post: Post; related: PostCardDa
                 {authorExtra.authorRole && <span className={styles.authorRole}>{authorExtra.authorRole}</span>}
               </div>
             </div>
-            {post.publishedAt && <time dateTime={stegaClean(post.publishedAt)}>{formatDate(post.publishedAt)}</time>}
-            <span>{readingMinutes(post.characters)} min read</span>
+            <div className={styles.metaDetails}>
+              {post.publishedAt && <time dateTime={stegaClean(post.publishedAt)}>{formatDate(post.publishedAt)}</time>}
+              {post.publishedAt && <span aria-hidden="true">·</span>}
+              <span>{readingMinutes(post.characters)} min read</span>
+            </div>
           </div>
           <ShareLinks url={absoluteUrl(postHref(post.slug))} title={stegaClean(post.title) ?? ""} />
         </header>

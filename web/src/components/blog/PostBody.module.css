@@ -122,6 +122,19 @@
   gap: 10px;
 }
 
+.tableHint {
+  display: none;
+  font-size: 12px;
+  color: var(--text-subtle);
+  text-align: right;
+}
+
+@media (max-width: 639px) {
+  .tableHint {
+    display: block;
+  }
+}
+
 .tableWrap {
   width: 100%;
   overflow-x: auto;
