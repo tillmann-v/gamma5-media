@@ -41,14 +41,15 @@ const components: PortableTextComponents = {
     image: ({ value }) => {
       if (!value?.asset?._id) return null;
       const size = value.asset.metadata?.dimensions;
+      const isPortrait = Boolean(size?.width && size?.height && size.height > size.width);
       return (
-        <figure className={styles.figure}>
+        <figure className={isPortrait ? `${styles.figure} ${styles.figurePortrait}` : styles.figure}>
           <Image
             src={urlFor(value.asset._id).url()}
             alt={value.alt ?? ""}
             width={size?.width || 1600}
             height={size?.height || 900}
-            sizes="(min-width: 900px) 760px, 100vw"
+            sizes={isPortrait ? "(min-width: 640px) 460px, 100vw" : "(min-width: 900px) 760px, 100vw"}
             placeholder={value.asset.metadata?.lqip ? "blur" : "empty"}
             blurDataURL={value.asset.metadata?.lqip ?? undefined}
             className={styles.image}
