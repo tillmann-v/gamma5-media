@@ -141,7 +141,7 @@
   color: var(--text);
   font-weight: 600;
   border-bottom: 1px solid var(--line);
-  vertical-align: bottom;
+  vertical-align: top;
   overflow-wrap: break-word;
 }
 
