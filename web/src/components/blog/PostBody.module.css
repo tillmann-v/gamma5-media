@@ -130,25 +130,33 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.5;
   text-align: left;
 }
 
 .table thead th {
-  padding: 14px 16px;
+  padding: 12px 14px;
   background: var(--surface-2);
   color: var(--text);
   font-weight: 600;
   border-bottom: 1px solid var(--line);
-  white-space: nowrap;
+  vertical-align: bottom;
+  overflow-wrap: break-word;
 }
 
 .table tbody td {
-  padding: 13px 16px;
+  padding: 12px 14px;
   color: var(--text-muted);
   border-bottom: 1px solid var(--line);
   vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 639px) {
+  .table {
+    min-width: 560px;
+  }
 }
 
 .table tbody tr:last-child td {
