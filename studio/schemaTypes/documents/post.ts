@@ -149,6 +149,54 @@ export const postType = defineType({
           ],
           preview: {select: {title: 'text'}, prepare: ({title}) => ({title, subtitle: 'Callout'})},
         }),
+        defineArrayMember({
+          name: 'table',
+          title: 'Table',
+          type: 'object',
+          description: 'The first row is rendered as the table header.',
+          fields: [
+            defineField({
+              name: 'caption',
+              title: 'Caption (optional)',
+              type: 'string',
+            }),
+            defineField({
+              name: 'rows',
+              title: 'Rows',
+              type: 'array',
+              of: [
+                defineArrayMember({
+                  name: 'tableRow',
+                  title: 'Row',
+                  type: 'object',
+                  fields: [
+                    defineField({
+                      name: 'cells',
+                      title: 'Cells',
+                      type: 'array',
+                      of: [defineArrayMember({type: 'string'})],
+                      validation: (rule) => rule.required().min(1),
+                    }),
+                  ],
+                  preview: {
+                    select: {cells: 'cells'},
+                    prepare: ({cells}) => ({
+                      title: Array.isArray(cells) ? cells.join(' | ') : 'Empty row',
+                    }),
+                  },
+                }),
+              ],
+              validation: (rule) => rule.required().min(2),
+            }),
+          ],
+          preview: {
+            select: {caption: 'caption', rows: 'rows'},
+            prepare: ({caption, rows}) => ({
+              title: caption || (Array.isArray(rows) && rows[0]?.cells ? rows[0].cells.join(' · ') : 'Table'),
+              subtitle: `Table (${Array.isArray(rows) ? rows.length : 0} rows)`,
+            }),
+          },
+        }),
       ],
       validation: (rule) => rule.required(),
     }),

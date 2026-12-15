@@ -96,6 +96,42 @@ const components: PortableTextComponents = {
         </aside>
       ) : null;
     },
+    table: ({ value }) => {
+      const rows = (value?.rows ?? []) as Array<{ _key?: string; cells?: string[] }>;
+      if (rows.length === 0) return null;
+      const [header, ...bodyRows] = rows;
+      return (
+        <figure className={styles.tableFigure}>
+          <div className={styles.tableWrap}>
+            <table className={styles.table}>
+              {header?.cells?.length ? (
+                <thead>
+                  <tr>
+                    {header.cells.map((cell, i) => (
+                      <th key={i} scope="col">
+                        {cell}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+              ) : null}
+              {bodyRows.length > 0 ? (
+                <tbody>
+                  {bodyRows.map((row, rIdx) => (
+                    <tr key={row._key ?? rIdx}>
+                      {(row.cells ?? []).map((cell, cIdx) => (
+                        <td key={cIdx}>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              ) : null}
+            </table>
+          </div>
+          {value?.caption && <figcaption className={styles.caption}>{value.caption}</figcaption>}
+        </figure>
+      );
+    },
   },
 };
 
