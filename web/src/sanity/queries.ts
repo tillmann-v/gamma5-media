@@ -170,6 +170,8 @@ export const POST_QUERY = defineQuery(`
     ${postCardFields},
     _updatedAt,
     author,
+    authorRole,
+    authorAvatar { ${imageFields} },
     shareImage { alt, hotspot, crop, asset->{ _id } },
     "characters": length(pt::text(body)),
     body[] {

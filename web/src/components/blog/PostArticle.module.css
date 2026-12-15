@@ -35,9 +35,42 @@
 .meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 20px;
+  align-items: center;
+  gap: 10px 20px;
   font-size: 15px;
   color: var(--text-subtle);
+}
+
+.author {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--line-strong);
+  flex-shrink: 0;
+}
+
+.authorText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.authorName {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.authorRole {
+  color: var(--text-subtle);
+  font-size: 13px;
 }
 
 .cover {

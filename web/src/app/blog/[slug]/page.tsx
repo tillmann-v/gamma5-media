@@ -69,7 +69,15 @@ export default async function PostPage({ params }: Props) {
       datePublished: clean.publishedAt ?? undefined,
       dateModified: clean._updatedAt,
       url: absoluteUrl(path),
-      author: clean.author ? { "@type": "Person", name: clean.author } : { "@id": organizationId },
+      author: clean.author
+        ? {
+            "@type": "Person",
+            name: clean.author,
+            ...((clean as { authorRole?: string | null }).authorRole
+              ? { jobTitle: (clean as { authorRole?: string | null }).authorRole }
+              : {}),
+          }
+        : { "@id": organizationId },
       publisher: { "@id": organizationId },
     },
     breadcrumbList([

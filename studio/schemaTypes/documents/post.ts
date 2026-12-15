@@ -258,6 +258,21 @@ export const postType = defineType({
       placeholder: 'The GAMMA5 team',
     }),
     defineField({
+      name: 'authorRole',
+      title: 'Author role',
+      type: 'string',
+      group: 'details',
+      placeholder: 'Co-founder, GAMMA5 Media',
+    }),
+    defineField({
+      name: 'authorAvatar',
+      title: 'Author photo',
+      type: 'image',
+      group: 'details',
+      description: 'Square portrait shown as a circular avatar next to the author name.',
+      options: {hotspot: true},
+    }),
+    defineField({
       name: 'linkLabel',
       title: 'Card link text',
       type: 'string',

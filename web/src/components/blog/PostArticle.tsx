@@ -1,9 +1,11 @@
+import { Image } from "next-sanity/image";
 import { stegaClean } from "next-sanity";
 import Link from "next/link";
 
 import { SanityImage } from "@/components/SanityImage";
 import { ChevronLeftIcon } from "@/components/icons";
 import { absoluteUrl } from "@/lib/structured-data";
+import { urlFor } from "@/sanity/image";
 import type { Post, PostCardData } from "@/sanity/types";
 
 import { PostBody } from "./PostBody";
@@ -20,6 +22,11 @@ export function PostArticle({ post, related }: { post: Post; related: PostCardDa
       ? [{ id: block._key, text: stegaClean(block.children?.map((child) => child.text).join("") ?? "") }]
       : [],
   );
+  const authorExtra = post as Post & {
+    authorRole?: string | null;
+    authorAvatar?: { asset?: { _id?: string | null } | null } | null;
+  };
+  const avatarId = authorExtra.authorAvatar?.asset?._id;
 
   return (
     <div className="container">
@@ -33,11 +40,25 @@ export function PostArticle({ post, related }: { post: Post; related: PostCardDa
           <span className="eyebrow">{post.category}</span>
           <h1 className={styles.title}>{post.title}</h1>
           {post.excerpt && <p className={styles.excerpt}>{post.excerpt}</p>}
-          <p className={styles.meta}>
-            <span>By {post.author || "the GAMMA5 team"}</span>
+          <div className={styles.meta}>
+            <div className={styles.author}>
+              {avatarId && (
+                <Image
+                  src={urlFor(avatarId).width(160).height(160).fit("crop").url()}
+                  alt={stegaClean(post.author) || "Author"}
+                  width={44}
+                  height={44}
+                  className={styles.avatar}
+                />
+              )}
+              <div className={styles.authorText}>
+                <span className={styles.authorName}>{post.author || "The GAMMA5 team"}</span>
+                {authorExtra.authorRole && <span className={styles.authorRole}>{authorExtra.authorRole}</span>}
+              </div>
+            </div>
             {post.publishedAt && <time dateTime={stegaClean(post.publishedAt)}>{formatDate(post.publishedAt)}</time>}
             <span>{readingMinutes(post.characters)} min read</span>
-          </p>
+          </div>
           <ShareLinks url={absoluteUrl(postHref(post.slug))} title={stegaClean(post.title) ?? ""} />
         </header>
 

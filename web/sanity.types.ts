@@ -930,6 +930,23 @@ export type POST_QUERY_RESULT = {
   } | null;
   _updatedAt: string;
   author: string | null;
+  authorRole: string | null;
+  authorAvatar: {
+    alt: string | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    asset: {
+      _id: string;
+      url: string | null;
+      metadata: {
+        lqip: string | null;
+        dimensions: {
+          width: number | null;
+          height: number | null;
+        } | null;
+      } | null;
+    } | null;
+  } | null;
   shareImage: {
     alt: string | null;
     hotspot: SanityImageHotspot | null;
@@ -1016,7 +1033,7 @@ declare global {
     '\n  *[_type == "post" && defined(slug.current)] | order(publishedAt desc, _createdAt desc) {\n    \n  _id,\n  title,\n  "slug": slug.current,\n  category,\n  excerpt,\n  publishedAt,\n  linkLabel,\n  cover { \n  alt,\n  hotspot,\n  crop,\n  asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n }\n\n  }\n': POSTS_QUERY_RESULT;
     '\n  *[_type == "post" && defined(slug.current)] | order(publishedAt desc, _createdAt desc) [0...4] {\n    \n  _id,\n  title,\n  "slug": slug.current,\n  category,\n  excerpt,\n  publishedAt,\n  linkLabel,\n  cover { \n  alt,\n  hotspot,\n  crop,\n  asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n }\n\n  }\n': LATEST_POSTS_QUERY_RESULT;
     '\n  *[_type == "post" && defined(slug.current)].slug.current\n': POST_SLUGS_QUERY_RESULT;
-    '\n  *[_type == "post" && slug.current == $slug][0] {\n    \n  _id,\n  title,\n  "slug": slug.current,\n  category,\n  excerpt,\n  publishedAt,\n  linkLabel,\n  cover { \n  alt,\n  hotspot,\n  crop,\n  asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n }\n,\n    _updatedAt,\n    author,\n    shareImage { alt, hotspot, crop, asset->{ _id } },\n    "characters": length(pt::text(body)),\n    body[] {\n      ...,\n      _type == "image" => { _key, _type, caption, \n  alt,\n  hotspot,\n  crop,\n  asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n }\n    }\n  }\n': POST_QUERY_RESULT;
+    '\n  *[_type == "post" && slug.current == $slug][0] {\n    \n  _id,\n  title,\n  "slug": slug.current,\n  category,\n  excerpt,\n  publishedAt,\n  linkLabel,\n  cover { \n  alt,\n  hotspot,\n  crop,\n  asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n }\n,\n    _updatedAt,\n    author,\n    authorRole,\n    authorAvatar { \n  alt,\n  hotspot,\n  crop,\n  asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n },\n    shareImage { alt, hotspot, crop, asset->{ _id } },\n    "characters": length(pt::text(body)),\n    body[] {\n      ...,\n      _type == "image" => { _key, _type, caption, \n  alt,\n  hotspot,\n  crop,\n  asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n }\n    }\n  }\n': POST_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too
